@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Comissão Imobiliária</title>
+    <style>
+    @font-face {
+      font-family: 'Albertus Nova';
+      src: url('Fonte/3672-font.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    body {
+      font-family: 'Albertus Nova';
+    }
+    .simulador {
+      max-width: 1500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .col-esquerda, .col-direita {
+      padding: 30px;
+      border-radius: 20px;
+      width: 1;
+    }
+    .col-esquerda {
+      
+      color: #4f5763;
+    }
+    .col-direita {
+      background: #4f5763;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .col-esquerda h2, .col-direita h2 {
+      margin: 0 0 20px;
+    }
+    .simulador label {
+      display: block;
+      margin-top: 20px;
+      font-size: 18px;
+      text-align: center;
+    }
+    .controle-range {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .controle-range button {
+      background: #b39753;
+      color: #fff;
+      border: none;
+      font-size: 20px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .controle-range input[type="range"] {
+      flex: 1;
+      accent-color: #4f5763;
+    }
+    .valor-destaque {
+      font-size: 32px;
+      font-weight: bold;
+      margin: 10px 0 20px;
+      color: #4f5763;
+      text-align: center;
+    }
+    .valores {
+      font-size: 18px;
+    }
+    .valores div {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+    .valores div span {
+      font-size: 18px;
+      color: #e7e8e9;
+    }
+    .valores strong {
+      font-size: 20px;
+    }
+    .btn {
+      background: #b39753;
+      color: #4f5763;
+      border: none;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+    }
+    .titulo-centro {
+      text-align: center;
+      font-weight: normal;
+      font-size: 22px;
+      margin-bottom: -10px;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+   <!-- LOGÓTIPO -->
+  <div style="text-align: center; margin: 20px 0;">
+    <img src="logo/IRP_LOGO_HORIZONTAL.png" alt="Logo Ideal Realty" style="max-width: 250px; height: auto;">
+  </div>
+<!-- TEXTO PROMOCIONAL -->
+  <div style="max-width: 900px; margin: auto; text-align: center; font-size: 18px; color: #4f5763; padding: 0 20px 20px;">
+    Notre commission inclut tous les services habituels d’une agence immobilière traditionnelle — mais pour un prix bien plus avantageux. Économisez des milliers d’euros avec Ideal Realty performance et utilisez ces économies pour ce qui compte vraiment : des vacances en famille, des meubles pour votre nouveau chez-vous, ou même une nouvelle voiture. À vous de choisir !
+  </div>
+  <div class="simulador">
+  <div class="simulador">
+    
+    <div class="col-esquerda" style="padding: 0;">
+      <label>PRIX DE VENTE</label>
+      <div class="controle-range">
+        <button onclick="ajustarValor(precoVenda, -5000)">−</button>
+        <input type="range" id="precoVenda" min="50000" max="1000000" step="5000" value="500000">
+        <button onclick="ajustarValor(precoVenda, 5000)">+</button>
+      </div>
+      <div class="valor-destaque" id="inputVendaFormatado">€ 500.000</div>
+
+      <label>COMMISSION IMMOBILIÈRE "TYPIQUE"</label>
+      <div class="controle-range">
+        <button onclick="ajustarValor(comissaoTipica, -0.1)">−</button>
+        <input type="range" id="comissaoTipica" min="2" max="6" step="0.1" value="3.0">
+        <button onclick="ajustarValor(comissaoTipica, 0.1)">+</button>
+      </div>
+      <div class="valor-destaque" id="inputComissaoFormatado">2,7 %</div>
+    </div>
+
+    <div class="col-direita">
+      <div>
+        <div class="valores">
+          <h2 class="titulo-centro">VOICI COMBIEN VOUS POUVEZ GAGNER</h2>
+          <div><span>AGENCE IMMOBILIÈRE "TYPIQUE"</span><span id="valorTipica">€ 13.500 + TVA</span></div>
+          <div><span>IDEAL REALTY PERFORMANCE</span><span id="valorIdealRealty">€ 7.600 + TVA</span></div>
+          <hr style="border-color: #747884">
+          <div><strong>ÉCONOMIES</strong><strong id="ganhos">€ 5.900</strong></div>
+        </div>
+      </div>
+      <button class="btn" onclick="window.location.href='pages/formulario.html'">EN SAVOIR PLUS</button>
+
+    </div>
+  </div>
+
+  <script>
+    const precoVenda = document.getElementById("precoVenda");
+    const comissaoTipica = document.getElementById("comissaoTipica");
+    const inputVendaFormatado = document.getElementById("inputVendaFormatado");
+    const inputComissaoFormatado = document.getElementById("inputComissaoFormatado");
+    const valorTipica = document.getElementById("valorTipica");
+    const valorIdealRealty = document.getElementById("valorIdealRealty");
+    const ganhos = document.getElementById("ganhos");
+
+    function formatarEuro(valor) {
+      return valor.toLocaleString('pt-PT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+    }
+
+    function atualizarValores() {
+      const preco = parseFloat(precoVenda.value);
+      const comissao = parseFloat(comissaoTipica.value);
+      const valorTipico = preco * (comissao / 100);
+      const valorFixado = 7600;
+      const diferenca = valorTipico - valorFixado;
+
+      inputVendaFormatado.textContent = formatarEuro(preco);
+      inputComissaoFormatado.textContent = comissao.toFixed(1).replace('.', ',') + ' %';
+      valorTipica.textContent = formatarEuro(valorTipico) + ' + TVA';
+      valorIdealRealty.textContent = formatarEuro(valorFixado) + ' + TVA';
+      ganhos.textContent = formatarEuro(diferenca);
+    }
+
+    function ajustarValor(slider, passo) {
+      const novoValor = parseFloat(slider.value) + passo;
+      if (novoValor >= parseFloat(slider.min) && novoValor <= parseFloat(slider.max)) {
+        slider.value = novoValor.toFixed(2);
+        atualizarValores();
+      }
+    }
+
+    precoVenda.addEventListener("input", atualizarValores);
+    comissaoTipica.addEventListener("input", atualizarValores);
+
+    function saberMais() {
+      alert("Funcionalidade Saber mais ainda em desenvolvimento.");
+    }
+
+    atualizarValores();
+  </script>
+</body>
+</html>

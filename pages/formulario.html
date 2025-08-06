@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VENDRE VOTRE BIEN</title>
+  <style>
+   @font-face {
+      font-family: 'Albertus Nova';
+      src: url('Fonte/3672-font.otf') format('opentype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    body {
+      font-family: 'Albertus Nova';
+    
+      background-color: #f5f7fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #4f5763;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      font-size: 32px;
+      text-transform: uppercase;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #4f5763;
+      font-weight: normal;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    label {
+      display: block;
+      margin: 20px 0 5px;
+      text-transform: uppercase;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      font-family: 'Albertus Nova', sans-serif;
+    }
+
+    .telephone {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .telephone select {
+      width: 120px;
+    }
+
+    .checkbox {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .checkbox input {
+      width: 18px;
+      height: 18px;
+    }
+
+    .checkbox label {
+      margin: 0;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    .botao {
+      margin-top: 30px;
+      background: #b39753;
+      color: #4f5763;
+      padding: 15px;
+      width: 100%;
+      border: none;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    a {
+      color: #551a8b;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<header>VENDRE VOTRE BIEN</header>
+
+<main>
+  <h2 style="color:#4f5763;">VEUILLEZ SAISIR LES INFORMATIONS CONCERNANT VOTRE BIEN</h2>
+
+<form method="POST" action="https://formsubmit.co/fernando.jcsiilva@gmail.com">
+
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_next" value="https://teusite.com/obrigado.html">
+
+  <label style="color:#4f5763;">QUELLE EST VOTRE SITUATION ACTUELLE ?</label>
+  <select name="decisao" required>
+    <option value="">SÉLECTIONNEZ UNE OPTION</option>
+    <option>JE SOUHAITE ÊTRE CONTACTÉ POUR ÉVALUER MON BIEN</option>
+    <option>JE VAIS VENDRE, MAIS MON BIEN N’EST PAS ENCORE SUR LE MARCHÉ</option>
+  </select>
+
+  <label style="color:#4f5763;">PRÉNOM ET NOM*</label>
+  <input type="text" name="nome" required>
+
+  <label style="color:#4f5763;">EMAIL*</label>
+  <input type="email" name="email" required placeholder="nom@exemple.fr">
+
+  <label style="color:#4f5763;">NUMÉRO DE TÉLÉPHONE*</label>
+  <div class="telephone">
+    <select name="indicativo" required>
+      <option value="+352" selected>🇱🇺 +352</option>
+      <option value="+33">🇫🇷 +33</option>
+      <option value="+351">🇵🇹 +351</option>
+      <option value="+34">🇪🇸 +34</option>
+    </select>
+    <input type="tel" name="telemovel" required>
+  </div>
+
+  <div class="checkbox">
+    <input type="checkbox" name="termos" required>
+    <label style="color:#4f5763;">J’AI LU ET J’ACCEPTE LES 
+      <a href="../legal/condicoes.html" target="_blank">CONDITIONS GÉNÉRALES</a>
+    </label>
+  </div>
+
+  <button class="botao" type="submit">SOUMETTRE</button>
+</form>
+</main>
+
+</body>
+</html>
